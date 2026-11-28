@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo Walk Route Planner — Philmography · Singapore</title>
+<meta name="description" content="Plan a photography walk in Singapore: pick your spots, get the shortest walking route, a timed itinerary and a calendar invite. By Philmography.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#">Philmography<span> · Route Planner</span></a>
+    <div class="nav-links">
+      <a href="#spots">Spots</a>
+      <a href="#route">Your route</a>
+      <a href="#itinerary">Itinerary</a>
+      <a href="https://claireaicodes.github.io/philmography-golden-hour-planner/" class="quiet">Golden hour →</a>
+      <a href="https://claireaicodes.github.io/philmography-shoot-tracker/" class="cta">Book a shoot →</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Singapore · 18 photo spots · walking routes</p>
+    <h1>Walk the <em>shot list,</em><br>not the map.</h1>
+    <p class="lede">Pick the places you want to shoot and this planner works out the shortest walking order, how long each leg takes, and a timed itinerary — so the walk fits the light instead of fighting it.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#spots">Pick your spots</a>
+      <a class="btn ghost" href="#route">See a sample route</a>
+    </div>
+    <p class="hero-note">Everything runs in your browser — no account, no tracking. Distances are approximate walking estimates (straight-line distance × 1.3 for real streets) at a relaxed 4.5&nbsp;km/h.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="spots" aria-labelledby="spots-h">
+    <div class="section-head">
+      <p class="kicker">Step 1 · Pick your spots</p>
+      <h2 id="spots-h">Where do you want to shoot?</h2>
+      <p>Tap a card to add it to your walk. Each spot shows its best light, a suggested shooting time, and the nearest MRT. Or start from a ready-made route below.</p>
+    </div>
+
+    <div class="presets" id="presets" aria-label="Ready-made routes"></div>
+
+    <div class="filters" id="filters" role="group" aria-label="Filter spots by area"></div>
+
+    <div class="spots" id="spots-grid"></div>
+    <p class="fineprint" id="spots-count"></p>
+  </section>
+
+  <section id="route" aria-labelledby="route-h">
+    <div class="section-head">
+      <p class="kicker">Step 2 · Your route</p>
+      <h2 id="route-h">The shortest way round</h2>
+      <p id="route-summary">Pick at least two spots and the planner will order them into the shortest walking route.</p>
+    </div>
+
+    <div class="route-grid">
+      <div class="card map-card">
+        <p class="card-label">Schematic map · Singapore</p>
+        <div id="map-wrap" aria-label="Schematic map of your route"></div>
+        <p class="muted map-note">Schematic, not to scale — spot positions are approximate. Use it to see the shape of your walk, then navigate with your usual maps app.</p>
+      </div>
+
+      <div class="card">
+        <p class="card-label">Walk settings</p>
+        <div class="plan-form">
+          <label>Start time
+            <input type="time" id="start-time" value="08:00">
+          </label>
+          <label>Start at
+            <select id="start-mode">
+              <option value="auto" selected>Best start — shortest total walk</option>
+              <option value="first">First spot I picked</option>
+            </select>
+          </label>
+          <div class="preset-times" id="preset-times" aria-label="Start time presets"></div>
+        </div>
+        <div class="totals" id="totals"></div>
+        <div class="route-actions">
+          <button class="btn small" id="clear-route" type="button">Clear route</button>
+          <button class="btn small ghost" id="reverse-route" type="button">Reverse direction</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card route-order-card">
+      <p class="card-label">Route order</p>
+      <ol class="route-order" id="route-order"></ol>
+    </div>
+  </section>
+
+  <section id="itinerary" aria-labelledby="itin-h">
+    <div class="section-head">
+      <p class="kicker">Step 3 · Take it with you</p>
+      <h2 id="itin-h">Your timed itinerary</h2>
+      <p>Arrival and departure times for every stop, plus the walking legs in between. Save it to your calendar or share the link with your shoot partner.</p>
+    </div>
+
+    <div class="card timeline-card">
+      <div id="itinerary-list"></div>
+      <div class="plan-actions">
+        <button class="btn" id="download-ics" type="button">Add to calendar (.ics)</button>
+        <button class="btn ghost" id="copy-link" type="button">Copy share link</button>
+        <button class="btn ghost" id="print-itinerary" type="button">Print itinerary</button>
+      </div>
+      <p class="muted" id="share-status" role="status"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="tips-h">
+    <div class="section-head">
+      <p class="kicker">Walking notes</p>
+      <h2 id="tips-h">Make the walk work</h2>
+    </div>
+    <div class="tips">
+      <div class="tip">
+        <h3>Golden hour is short here</h3>
+        <p>Near the equator the good light lasts about 40 minutes. Put your most important spot last if you're walking into the evening, or first if you're walking out of the sunrise. Check the exact times in the <a href="https://claireaicodes.github.io/philmography-golden-hour-planner/">Golden Hour Planner</a>.</p>
+      </div>
+      <div class="tip">
+        <h3>Cluster, don't criss-cross</h3>
+        <p>Kampong Glam, Little India and the Riverside are one walk. Marina Bay, the Esplanade and Gardens by the Bay are another. Mixing Sentosa with Changi in one walk is a day of trains, not photos.</p>
+      </div>
+      <div class="tip">
+        <h3>Rain plan</h3>
+        <p>Singapore rain is usually a sharp shower, not a day-long washout. Jewel Changi is the indoor backup — the Rain Vortex still looks spectacular — and most MRT stations have sheltered walkways to the next stop.</p>
+      </div>
+      <div class="tip">
+        <h3>Keep it light</h3>
+        <p>One body, one or two lenses, water, and a small bag you can carry for two hours. The walk is the shoot — if the bag hurts, the photos suffer.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Philmography</strong> — casual portrait &amp; street photography in Singapore. Photo walks are free for a limited time in public spaces; studio or venue hire is at the client's own cost.</p>
+    <p class="muted">More Philmography tools: <a href="https://claireaicodes.github.io/philmography-shoot-tracker/">shoot tracker &amp; booking</a> · <a href="https://claireaicodes.github.io/philmography-golden-hour-planner/">golden hour planner</a> · <a href="https://www.instagram.com/philmography.photo/">@philmography.photo on Instagram</a></p>
+    <p class="muted">Spot positions and walking distances are approximate. Always check current opening hours and access before you go.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
